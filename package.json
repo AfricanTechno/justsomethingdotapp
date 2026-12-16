@@ -3,17 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "postinstall": "node scripts/ensure-next-typescript-api.cjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node node_modules/typescript-native/bin/tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
-    "next": "^14.2.5",
+    "next": "15.5.31",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -28,8 +27,13 @@
     "jsdom": "^29.0.2",
     "postcss": "^8.4.38",
     "tailwindcss": "^3.4.4",
-    "typescript": "^7.0.2",
-    "typescript-js-api": "npm:typescript@^5.9.3",
-    "vitest": "^2.0.5"
+    "typescript": "^5.9.3",
+    "vitest": "^2.0.5",
+    "typescript-native": "npm:typescript@^7.0.2"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.35"
+    }
   }
 }
